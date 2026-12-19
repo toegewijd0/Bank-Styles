@@ -1,0 +1,8 @@
+{
+  "name": "Editing Style Bank",
+  "description": "Visual blueprint library for AI-directed video editing in Google AI Studio Chat and Google Colab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

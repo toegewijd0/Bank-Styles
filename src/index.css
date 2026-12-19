@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #09090b;
+    color: #f4f4f5;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Live Animated Style Thumbnail Keyframes */
+@keyframes esb-punch-zoom {
+  0%, 100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.16);
+  }
+  42% {
+    transform: scale(1.12);
+  }
+  65% {
+    transform: scale(1);
+  }
+  80% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes esb-beat-flash {
+  0%, 100% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.55;
+  }
+  16% {
+    opacity: 0;
+  }
+  54% {
+    opacity: 0;
+  }
+  58% {
+    opacity: 0.4;
+  }
+  66% {
+    opacity: 0;
+  }
+}
+
+@keyframes esb-chromatic-shift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  7% {
+    transform: translate3d(-4px, 1px, 0);
+    opacity: 0.65;
+  }
+  15% {
+    transform: translate3d(3px, -1px, 0);
+    opacity: 0;
+  }
+  57% {
+    transform: translate3d(4px, 0, 0);
+    opacity: 0.5;
+  }
+  65% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes esb-whip-pan {
+  0%, 72%, 100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translate3d(-26%, 0, 0) skewX(-14deg);
+    opacity: 0.45;
+  }
+  86% {
+    transform: translate3d(20%, 0, 0) skewX(12deg);
+    opacity: 0.55;
+  }
+  92% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes esb-kinetic-pop {
+  0%, 100% {
+    transform: translateY(6px) scale(0.92);
+    opacity: 0.72;
+  }
+  20%, 60% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-3px) scale(1.03);
+    opacity: 0.92;
+  }
+}
+
+@keyframes esb-cut-flash-bar {
+  0%, 92%, 100% {
+    opacity: 0.25;
+    transform: scaleX(0.35);
+  }
+  5% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes esb-playhead-sweep {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.anim-punch-zoom {
+  animation: esb-punch-zoom var(--cadence, 2.8s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.anim-beat-flash {
+  animation: esb-beat-flash var(--cadence, 2.8s) ease-out infinite;
+}
+
+.anim-chromatic {
+  animation: esb-chromatic-shift var(--cadence, 2.8s) ease-out infinite;
+}
+
+.anim-whip-pan {
+  animation: esb-whip-pan var(--cadence, 2.8s) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.anim-kinetic-pop {
+  animation: esb-kinetic-pop var(--cadence, 2.8s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.anim-playhead {
+  animation: esb-playhead-sweep var(--cadence, 2.8s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-punch-zoom,
+  .anim-beat-flash,
+  .anim-chromatic,
+  .anim-whip-pan,
+  .anim-kinetic-pop,
+  .anim-playhead {
+    animation: none !important;
+  }
+}
